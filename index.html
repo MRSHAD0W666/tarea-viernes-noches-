@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Familia - Actividad #6</title>
+    <style>
+        /* RESET Y CONFIGURACIÓN GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* B. PROPIEDADES DE FUENTE */
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3em;
+            font-weight: bold;
+            font-style: italic;
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            text-align: center;
+            color: #f0f0f0;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* A. ETIQUETAS DE SECCIÓN - CONTENEDOR PRINCIPAL */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        section h2 {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.8em;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* GRID DE FAMILIARES */
+        .familia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* ARTICLE - TARJETA DE CADA FAMILIAR */
+        article {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        article:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .foto-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        article:hover .foto-container img {
+            transform: scale(1.1);
+        }
+
+        .info-familiar {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-familiar h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .parentesco {
+            font-family: 'Verdana', sans-serif;
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .descripcion {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95em;
+            color: #666;
+            margin-top: 10px;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        /* C. TABLA ESCONDIDA */
+        .tabla-secreta {
+            display: none; /* La tabla está escondida */
+        }
+
+        /* Estilos por si quieres verla */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .familia-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ANIMACIÓN DE ENTRADA */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        article {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        article:nth-child(1) { animation-delay: 0.1s; }
+        article:nth-child(2) { animation-delay: 0.2s; }
+        article:nth-child(3) { animation-delay: 0.3s; }
+        article:nth-child(4) { animation-delay: 0.4s; }
+        article:nth-child(5) { animation-delay: 0.5s; }
+        article:nth-child(6) { animation-delay: 0.6s; }
+        article:nth-child(7) { animation-delay: 0.7s; }
+        article:nth-child(8) { animation-delay: 0.8s; }
+        article:nth-child(9) { animation-delay: 0.9s; }
+        article:nth-child(10) { animation-delay: 1s; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Árbol Genealógico</h1>
+        <p class="subtitle">Conociendo a mi Familia</p>
+    </header>
+
+    <main>
+        <!-- SECCIÓN: FAMILIARES -->
+        <section>
+            <h2>Mis 11 Familiares</h2>
+            
+            <div class="familia-grid">
+                
+                <!-- Familiar 1 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="dad.png" alt="Julio Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Julio Reynoso</h3>
+                        <p class="parentesco">Padre</p>
+                        <p class="descripcion">El pilar de mi familia</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 2 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="mom.png" alt="Jeannette Ayapan">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Jeannette Ayapan</h3>
+                        <p class="parentesco">Madre</p>
+                        <p class="descripcion">Fuerte emocional.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 3 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="brother.jpeg" alt="Alejandro Ayapan">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Alejandro Ayapan</h3>
+                        <p class="parentesco">Hermano Mayor</p>
+                        <p class="descripcion">Se esfuerza por todo.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 4 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="grandmother1.png" alt="Soledad de Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Soledad de Reynoso</h3>
+                        <p class="parentesco">Abuela</p>
+                        <p class="descripcion">El pilar de toda mi gran familia.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 5 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="grandmother2.jpeg" alt="Aura Luz">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Aura Luz</h3>
+                        <p class="parentesco">Abuela</p>
+                        <p class="descripcion">El otro pilar de toda mi gran familia.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 6 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="be55bc44-59c2-49f9-acbc-3ee2409b4745_20260314_214651_0000.jpg" alt="Gloria Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Gloria Reynoso</h3>
+                        <p class="parentesco">Tía</p>
+                        <p class="descripcion">La mas disciplinada entre las mujeres.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 7 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="WhatsApp Image 2026-02-04 at 5.57.39 PM_20260314_214645_0000.jpg" alt="Nadya Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Nadya Reynoso</h3>
+                        <p class="parentesco">Tia</p>
+                        <p class="descripcion">Las mas luchona.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 8 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="7483e6cc-c28a-4cd8-afe2-7c32c235e2ef_20260314_214740_0000.jpg" alt="Vinicio Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Vinicio Reynoso</h3>
+                        <p class="parentesco">Tio</p>
+                        <p class="descripcion">Sabio y estudioso</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 9 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="WhatsApp Image 2026-02-04 at 5.24.36 PM_20260314_214655_0000.jpg" alt="Daniel Patan">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Daniel Patan</h3>
+                        <p class="parentesco">Primo mayor </p>
+                        <p class="descripcion">Mi compañero de juegos desde pequeños.</p>
+                    </div>
+                </article>
+
+                <!-- Familiar 10 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="WhatsApp Image 2026-02-04 at 5.59.40 PM_20260314_214659_0000.jpg" alt="Julissa Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Julissa Reynoso</h3>
+                        <p class="parentesco">Prima del medio</p>
+                        <p class="descripcion">Mi compañera de jeugos desde pequeños.</p>
+                    </div>
+                </article>
+                  <!-- Familiar 11 -->
+                <article>
+                    <div class="foto-container">
+                        <img src="a96c4ef3-de36-474d-95a6-1fd78aaf69b8_20260314_214702_0000.jpg" alt="Adrian Reynoso">
+                    </div>
+                    <div class="info-familiar">
+                        <h3>Adrian Reynoso</h3>
+                        <p class="parentesco">Primo pequeño</p>
+                        <p class="descripcion">Mi retador de paciencia.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!--TABLA ESCONDIDA-->
+        <div class="tabla-secreta">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Parentesco</th>
+                        <th>Edad</th>
+                        <th>Ciudad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>María González</td>
+                        <td>Madre</td>
+                        <td>52</td>
+                        <td>Ciudad de México</td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Rodríguez</td>
+                        <td>Padre</td>
+                        <td>55</td>
+                        <td>Ciudad de México</td>
+                    </tr>
+                    <tr>
+                        <td>Ana Lucía Rodríguez</td>
+                        <td>Hermana Mayor</td>
+                        <td>28</td>
+                        <td>Guadalajara</td>
+                    </tr>
+                    <tr>
+                        <td>Pedro José Rodríguez</td>
+                        <td>Hermano Menor</td>
+                        <td>18</td>
+                        <td>Ciudad de México</td>
+                    </tr>
+                    <tr>
+                        <td>Laura Martínez</td>
+                        <td>Tía</td>
+                        <td>48</td>
+                        <td>Monterrey</td>
+                    </tr>
+                    <tr>
+                        <td>Roberto Silva</td>
+                        <td>Tío</td>
+                        <td>50</td>
+                        <td>Cancún</td>
+                    </tr>
+                    <tr>
+                        <td>Carmen Díaz</td>
+                        <td>Abuela</td>
+                        <td>78</td>
+                        <td>Puebla</td>
+                    </tr>
+                    <tr>
+                        <td>Miguel Ángel Díaz</td>
+                        <td>Abuelo</td>
+                        <td>80</td>
+                        <td>Puebla</td>
+                    </tr>
+                    <tr>
+                        <td>Sofía Herrera</td>
+                        <td>Prima</td>
+                        <td>25</td>
+                        <td>Querétaro</td>
+                    </tr>
+                    <tr>
+                        <td>Diego Fernández</td>
+                        <td>Primo</td>
+                        <td>22</td>
+                        <td>Toluca</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECCIÓN ADICIONAL: INFORMACIÓN EXTRA -->
+        <section>
+            <h2>Sobre Nuestra Familia</h2>
+            <article style="padding: 20px; line-height: 1.8; color: #555; font-family: Georgia, serif; font-size: 1.1em;">
+                <p>
+                    Mi familia es muy unida, mis abuelas me ayudaron mucho desde pequeño y mi abuelo tambien, el me hacia mi desayuno de pequeño y me rregalaba cosas echas por el, me enseño muchas cosas de mecanica, de plomeria, de carpenteria y de todo, mis abuelas tambien me ayudaron mi abuela, mi abuela soledad me ayudo en todo cuando era pequeño y le agradezco por todo lo que me a echo, mi abuela aura tambien me ayudado en muchas cosas y tambien la agradezco por todo lo que me echo en mi por que ella me a echo hacer pensar en las cosas correctas, me ayuda a pagar el colegio y entre muchas cosas mas, tambien gracias a mi papá me ayudo en varias cosas, siempre se esfuerza en todo y mira que puede hacer por mi cuando puede, siempre se preocupo en mi desde pequeño y es el mejor papá del mundo, tambien a mis tias que me han ayudado en mucho, gracias a mi tia gloria por que ella me a celebrado mis cumpleaños desde pequeño, me ha regaldo cosas y le agradezco por eso, tambien a mi tia nadya por que me a ayudado en tareas, me ha regalado cosas y entre mas cosas, en conclusion gracias a todos en mi familia me han ayudado siempre en todo lo que necesito, y gracias a ellos e seguido adelante no como esperaba pero aqui sigo en pie y espero tener un buen futuro y mejorar como persona.
+                </p>
+                <br>
+                <p style="font-style: italic; color: #667eea; font-weight: bold; text-align: center; font-size: 1.3em;">
+                    "La familia es el tesoro más valioso que podemos tener."
+                </p>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; Alumno| Creado por Alexander Reynoso</p>
+        <p>&copy; Materia| Practica Supervisada</p>
+    </footer>
+
+</body>
+</html>
